@@ -12,7 +12,7 @@ The app is static and needs no server or API keys. It is not an installable offl
 ## How it works
 - Enter same-day clock times in four-digit 24-hour HHMM format (for example, `0700` and `1730`), without a colon. The previous HH:MM format is also accepted, so existing records and backups remain compatible.
 - Net hours = (clock out - clock in - unpaid lunch minutes) / 60. Lunch defaults to 30 and can be changed for an individual day.
-- Target units = net hours * 1.75. Targets are not rounded up; display values use up to two decimals while calculations retain precision.
+- Target units = net hours * 1.8. Targets are not rounded up; display values use up to two decimals while calculations retain precision.
 - Enter credited units manually. This is an employer productivity tracker, not a Medicare billing calculator.
 - Overall units/hour = total credited units / total net hours, not an average of daily rates.
 - Daily, Sunday-start weekly, calendar-month, and January-December annual views include only saved work entries. PTO and nonworking records are excluded from productivity calculations.
@@ -27,8 +27,8 @@ Records are stored in localStorage under `shift-spark-v1`, scoped to your browse
 Download JSON regularly and store it somewhere private. JSON restores records, merging dates and replacing matching dates after confirmation. CSV exports all saved entries for analysis but cannot be imported. Export a JSON backup before importing. The backup timestamp records a download attempt, not proof the file was retained. Local storage is not a substitute for backups. Multiple simultaneous tabs are discouraged; the app blocks editing when it detects another tab changing the records.
 
 ## Suggested acceptance checks before relying on it
-- A 0700-1730 shift with 30 minutes lunch should show 10 net hours and a 17.5-unit target.
-- A 0700-1230 shift with 30 minutes lunch should show 5 net hours and an 8.75-unit target.
+- A 0700-1730 shift with 30 minutes lunch should show 10 net hours and a 18-unit target.
+- A 0700-1230 shift with 30 minutes lunch should show 5 net hours and an 9-unit target.
 - Save two different shifts; confirm aggregate units/hour uses combined units and combined hours.
 - Refresh and verify persistence; export JSON, delete a test entry, and restore it.
 - Verify Sunday week boundaries, December/January navigation, PTO exclusion, and a Saturday work entry.
@@ -39,3 +39,6 @@ No authentication, encryption, cloud sync, overnight shifts, split shifts, or au
 
 ## Updating an existing GitHub Pages deployment
 Download a JSON backup first. Replace `index.html` in the same repository and location, then commit the change. Keep the same Pages URL and browser to retain access to local records. Refresh after Pages finishes deploying. If the old placeholders remain, close and reopen the page or refresh again; do not clear site data. The updated fields accept both `0700` and `07:00`. Four digits are required when omitting the colon (use `0700`, not `700`).
+
+## Updated 18-unit average goal
+The primary metric in every view is total credited units / total net worked hours * 10, with a goal of 18 units per 10-hour equivalent. This replaces the former 1.75-unit/hour target with 1.8 units/hour. All historical entries are recalculated without modifying their saved hours or units. A 5-hour shift with 9 units and a 10-hour shift with 18 units both meet the goal. Combined averages use total units and hours, not an unweighted mean of daily averages. The shortfall is for hours already logged, not a forecast for unlogged future shifts. Targets and comparisons use full precision; displayed numbers are rounded to two decimals.
